@@ -14,12 +14,12 @@ Importa los estilos una vez en el punto de entrada de tu app:
 import "@teams4soft/teams4soft-ui/styles.css";
 ```
 
-### Probar la beta
+### Recién publicada
 
-Instala la versión exacta, no `@next`: con `minimumReleaseAge` de pnpm 11, `@next` resuelve a la versión anterior durante las primeras 24 horas desde la publicación. Si tu proyecto define `minimumReleaseAge`, pnpm también bloquea la instalación exacta durante ese tiempo (`minimumReleaseAgeStrict` es `true` por defecto cuando se configura explícitamente): añade `@teams4soft/teams4soft-ui` a `minimumReleaseAgeExclude` o espera 24 horas.
+Durante las primeras 24 horas tras una publicación, `minimumReleaseAge` de pnpm 11 resuelve `latest` a la versión anterior y bloquea la instalación exacta si tu proyecto lo configura (`minimumReleaseAgeStrict` es `true` por defecto en ese caso). Añade `@teams4soft/teams4soft-ui` a `minimumReleaseAgeExclude` o espera 24 horas.
 
 ```bash
-pnpm add @teams4soft/teams4soft-ui@0.5.0-beta.5
+pnpm add @teams4soft/teams4soft-ui@1.0.0
 ```
 
 Para migrar desde PrimeReact sigue la [guía de migración de `DataGrid`](docs/migration/data-grid.md): tabla de equivalencias, diferencias conocidas, `NumberField`, `EntityLookupField` y el tema Siniestros.
@@ -595,14 +595,11 @@ Si falta un provider global se emite un aviso de desarrollo, como con `toast`.
 
 ## Estado
 
-En construcción por fases. `latest` es la **0.4.0**. La versión que hay que instalar para probar el frontend es la **0.5.0-beta.5** (`next`), que sustituye a la `0.5.0-beta.2`.
-
-La `0.5.0-beta.5` reúne en una sola beta todo lo que la `0.5.0` lleva más allá de `beta.2`: G2 (edición de `DataGrid` y `NumberField`), G3 (opciones remotas y consultas al servidor) y `EntityLookupField` + `EntityLookupGroup`, con su guía de migración desde PrimeReact. La `0.5.0` final sale cuando esa beta se valide en el frontend.
-
-`beta.3` y `beta.4` existen solo en el repositorio y no se publicaron: su contenido sale en la `0.5.0-beta.5`.
+La **1.0.0** es la primera versión estable (`latest`) y sigue SemVer: los cambios incompatibles solo llegan en una nueva mayor. La `0.5.0` no se publicó como estable; su contenido sale en la `1.0.0`. `beta.3` y `beta.4` existen solo en el repositorio.
 
 | Versión | Fase | Contenido |
 | --- | --- | --- |
+| 1.0.0 | Fases 1–6 — Estable | Primera estable; incluye todo lo de las betas `0.5.0`. Auditoría OSV y publicación verificada con provenance (React 18 y 19, Node 22/24/26). Paginación remota y lookup paginado en `DataGrid`/`EntityLookupField`; las 27 familias para reemplazar PrimeReact (`FilePickerField`, `SectionPanel`, `PageShell`, `Tabs`, `ContextMenu`, `FeedbackDialog`, `InlineMessage`, `StatusTag`, entre otras). `styles-no-preflight.css` para convivir con PrimeReact. `DataGrid` con `columnDividers`. `FileGenerationIndicator` (hoja que rebota) y `LoadingDots` para mensajes de carga. La tabla del diálogo de los buscadores lleva padding. |
 | 0.5.0-beta.5 | G2 + G3 + EntityLookup — Validación final | Edición de `DataGrid` (celdas editables, validación, `getData()`, `onChange`, handle imperativo) y el nuevo `NumberField`. Opciones remotas (`loadOptions`) y consultas al servidor (`serverSide`). `EntityLookupField`, `EntityLookupGroup` y la celda `lookup`. Historia de tema Claims en Storybook. `@tanstack/react-table` pasa a dependencia fija (`9.3.1`). Requiere Node `^20.19.0 || >=22.12.0`. Guía de migración en `docs/migration/data-grid.md`. Las variables `--color-ui-*` ya no se emiten. |
 | 0.5.0-beta.4 (no se publicó) | G1 — Menú de filtros | Cada encabezado filtrable lleva un icono que abre un menú con condición y valor; reemplaza la fila de filtros. Nuevas `filterOperators`, `messages.filter*` y slots `filterButton` y `filterMenu`. Se eliminan los slots `filterRow` y `filterCell` y el token `--ui-grid-filter-height`. |
 | 0.5.0-beta.3 (no se publicó) | Correcciones | El cuerpo de `Dialog` trae padding por defecto (`classNames={{ body: "p-0" }}` lo quita) y su pie alinea a la derecha. `RadioGroup` alinea sus opciones al inicio. `FeedbackDialog` avisa en desarrollo si `rejectLabel` llega sin `showReject`. |
@@ -614,10 +611,9 @@ La `0.5.0-beta.5` reúne en una sola beta todo lo que la `0.5.0` lleva más all�
 | 0.2.0 | 2a — Controles de formulario | `CheckboxField`, `RadioGroup`, `Fieldset`, `FormGrid`; subpath `./layout`. |
 | 0.1.0 | 0–1 — Infraestructura y primitivas | `Button`, `Tooltip`, `FormField`, `TextField`. |
 
-Después de la `0.5.0`: `FilePickerField`, Fase 5 (`SectionPanel`, `PageShell`), los componentes que faltan para reemplazar PrimeReact y Fase 6 (estable `1.0.0`).
 
 ## Publicación (mantenedores)
 
-1. Crear `NPM_TOKEN` (token de automatización con 2FA) en la organización `@teams4soft` y guardarlo como secret del repo.
-2. Crear un GitHub Release marcado como pre-release para la versión de `package.json` (p. ej. `v0.5.0-beta.1`): el workflow publica con provenance en `next`. Los releases estables usan `latest`.
+1. npm publica por OIDC (trusted publisher del repo y `release.yml`), sin token guardado. El job de publicación espera aprobación en el entorno `Production`.
+2. Crear un GitHub Release sobre `main` con el tag `v<versión de package.json>`. Estable (p. ej. `v1.0.0`): sin marcar pre-release, publica con provenance en `latest`. Beta (p. ej. `v1.1.0-beta.0`): marcado como pre-release, publica en `next`.
 3. El workflow de release ejecuta `node scripts/verify-clean-install.mjs` con React 18 y 19 y no publica si falla: instala el resultado de `pnpm pack` en un proyecto vacío, sin fijar peers, y comprueba que carga y renderiza en ESM y CJS. Tras publicar, instalar la versión exacta (con `minimumReleaseAge` de pnpm 11, `@next` resuelve a la anterior durante las primeras 24 horas) y probar la página piloto del frontend, incluida su convivencia con el preflight de Tailwind/PrimeReact.
