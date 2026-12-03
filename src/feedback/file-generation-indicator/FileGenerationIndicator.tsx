@@ -1,6 +1,5 @@
 import * as React from "react";
 import { cn } from "../../lib";
-import { Spinner } from "../spinner/Spinner";
 import type {
   FileGenerationFormat,
   FileGenerationIndicatorProps,
@@ -68,10 +67,11 @@ function renderFormatMotif(format: FileGenerationFormat) {
 }
 
 /**
- * Indicador decorativo por formato de archivo en generación.
+ * Indicador decorativo por formato de archivo en generación: la hoja rebota
+ * sobre su sombra (quieta con `prefers-reduced-motion`).
  *
  * No anuncia estado por sí mismo (`aria-hidden="true"`): compónelo dentro de
- * `<LoadingOverlay message="…" indicator={<FileGenerationIndicator format="xlsx" />} />`
+ * `<LoadingOverlay message={<>Generando reporte<LoadingDots /></>} indicator={<FileGenerationIndicator format="xlsx" />} />`
  * o `<LoadingProvider>` para mantener un único `role="status"`.
  */
 export const FileGenerationIndicator = React.forwardRef<
@@ -101,7 +101,8 @@ export const FileGenerationIndicator = React.forwardRef<
       <svg
         viewBox="0 0 44 44"
         fill="none"
-        className={unstyled ? undefined : "h-full w-full"}
+        data-slot="sheet"
+        className={unstyled ? undefined : "h-full w-full origin-bottom motion-safe:animate-ui-file-bounce"}
         aria-hidden="true"
         focusable="false"
       >
@@ -134,14 +135,12 @@ export const FileGenerationIndicator = React.forwardRef<
         ) : null}
       </svg>
       <span
-        data-slot="spinner-badge"
+        data-slot="shadow"
         className={cn(
           !unstyled &&
-            "absolute -right-1 -bottom-1 inline-flex items-center justify-center rounded-full border border-ui-border bg-ui-background p-0.5 text-current",
+            "absolute -bottom-1.5 left-1/2 -ml-[35%] h-1.5 w-[70%] rounded-full bg-ui-foreground opacity-15 motion-safe:animate-ui-file-shadow",
         )}
-      >
-        <Spinner decorative size="xs" unstyled={unstyled} />
-      </span>
+      />
     </span>
   );
 });
