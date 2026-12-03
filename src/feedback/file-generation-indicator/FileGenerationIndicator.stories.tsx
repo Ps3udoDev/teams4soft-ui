@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../../primitives";
 import { LoadingOverlay } from "../loading-overlay/LoadingOverlay";
+import { LoadingDots } from "../loading-dots/LoadingDots";
 import { FileGenerationIndicator } from "./FileGenerationIndicator";
 import type { FileGenerationFormat } from "./FileGenerationIndicator.types";
 
@@ -14,7 +15,7 @@ const meta: Meta<typeof FileGenerationIndicator> = {
     docs: {
       description: {
         component:
-          "Indicador decorativo por formato (`xlsx`, `docx`, `pdf`, `file`) que compone `Spinner` con animación CSS respetuosa con `prefers-reduced-motion`. Lleva `aria-hidden=\"true\"`; el contenedor (`LoadingOverlay` o `LoadingProvider`) emite el único `role=\"status\"`.",
+          "Indicador decorativo por formato (`xlsx`, `docx`, `pdf`, `file`) cuya hoja rebota sobre su sombra con animación CSS (quieta con `prefers-reduced-motion`). Acompaña el texto con `LoadingDots` para los puntos animados. Lleva `aria-hidden=\"true\"`; el contenedor (`LoadingOverlay` o `LoadingProvider`) emite el único `role=\"status\"`.",
       },
     },
   },
@@ -26,10 +27,10 @@ type Story = StoryObj<typeof FileGenerationIndicator>;
 export const Excel: Story = { args: { format: "xlsx", size: "md" } };
 
 const variants: Array<{ format: FileGenerationFormat; label: string }> = [
-  { format: "xlsx", label: "Generando Excel…" },
-  { format: "docx", label: "Generando documento…" },
-  { format: "pdf", label: "Generando PDF…" },
-  { format: "file", label: "Preparando archivo…" },
+  { format: "xlsx", label: "Generando Excel" },
+  { format: "docx", label: "Generando documento" },
+  { format: "pdf", label: "Generando PDF" },
+  { format: "file", label: "Preparando archivo" },
 ];
 
 export const TodasLasVariantes: Story = {
@@ -40,7 +41,7 @@ export const TodasLasVariantes: Story = {
           <div key={item.format} className="flex flex-col items-center gap-2 text-center">
             <FileGenerationIndicator format={item.format} size="md" />
             <span className="text-xs font-medium">{item.format.toUpperCase()}</span>
-            <span className="text-xs text-ui-foreground/70">{item.label}</span>
+            <span className="text-xs text-ui-foreground/70">{item.label}<LoadingDots /></span>
           </div>
         ))}
       </div>
@@ -56,7 +57,7 @@ export const TodasLasVariantes: Story = {
 function OverlayRegionExample() {
   const [pending, setPending] = React.useState(true);
   const [format, setFormat] = React.useState<FileGenerationFormat>("xlsx");
-  const message = variants.find((v) => v.format === format)?.label ?? "Preparando archivo…";
+  const message = variants.find((v) => v.format === format)?.label ?? "Preparando archivo";
   return (
     <div className="grid max-w-lg gap-3">
       <div className="flex flex-wrap gap-2">
@@ -82,7 +83,7 @@ function OverlayRegionExample() {
         <LoadingOverlay
           open={pending}
           target="container"
-          message={message}
+          message={<>{message}<LoadingDots /></>}
           indicator={<FileGenerationIndicator format={format} />}
         />
       </div>
@@ -96,7 +97,7 @@ export const ConLoadingOverlay: Story = {
     docs: {
       description: {
         story:
-          "Composición recomendada: `<LoadingOverlay open={pending} message=\"Generando Excel…\" indicator={<FileGenerationIndicator format=\"xlsx\" />} />`. En Docs la capa queda confinada a su región.",
+          "Composición recomendada: `<LoadingOverlay open={pending} message={<>Generando Excel<LoadingDots /></>} indicator={<FileGenerationIndicator format=\"xlsx\" />} />`. En Docs la capa queda confinada a su región.",
       },
     },
   },
@@ -118,7 +119,7 @@ function ViewportExample() {
         open={open}
         blocking
         target="viewport"
-        message="Generando Excel…"
+        message={<>Generando Excel<LoadingDots /></>}
         indicator={<FileGenerationIndicator format="xlsx" />}
       />
     </div>

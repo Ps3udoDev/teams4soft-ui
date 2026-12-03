@@ -9,7 +9,7 @@ import type { FileGenerationFormat } from "./FileGenerationIndicator.types";
 describe("FileGenerationIndicator", () => {
   const formats: FileGenerationFormat[] = ["xlsx", "docx", "pdf", "file"];
 
-  it.each(formats)("renderiza variante %s decorativa con spinner y sin role=status propio", (format) => {
+  it.each(formats)("renderiza variante %s decorativa con rebote y sin role=status propio", (format) => {
     const { container } = render(<FileGenerationIndicator format={format} />);
     const root = container.querySelector('[data-slot="file-generation-indicator"]')!;
     expect(root).toHaveAttribute("aria-hidden", "true");
@@ -17,8 +17,10 @@ describe("FileGenerationIndicator", () => {
     expect(root).toHaveAttribute("data-size", "md");
     expect(root).toHaveClass("h-12", "w-12");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    // Usa motion-safe:animate-spin del Spinner interno (respeto a prefers-reduced-motion sin setInterval).
-    expect(root.querySelector("svg.motion-safe\\:animate-spin")).toBeInTheDocument();
+    // Solo CSS con motion-safe: queda quieto con prefers-reduced-motion y no usa timers.
+    expect(root.querySelector('[data-slot="sheet"]')).toHaveClass("motion-safe:animate-ui-file-bounce");
+    expect(root.querySelector('[data-slot="shadow"]')).toHaveClass("motion-safe:animate-ui-file-shadow");
+    expect(root.querySelector('[data-slot="spinner-badge"]')).not.toBeInTheDocument();
   });
 
   it("soporta tamaño sm (32 px) y unstyled", () => {
@@ -28,6 +30,7 @@ describe("FileGenerationIndicator", () => {
     expect(root).toHaveClass("h-8", "w-8");
     rerender(<FileGenerationIndicator format="pdf" size="sm" unstyled />);
     expect(root).not.toHaveClass("h-8");
+    expect(root.querySelector('[data-slot="sheet"]')).not.toHaveClass("motion-safe:animate-ui-file-bounce");
   });
 
   it("compuesto con LoadingOverlay emite un único role=status y desaparece al cerrar", () => {
