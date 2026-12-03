@@ -141,7 +141,7 @@ export function LookupDialog<T>({
   return (
     <Dialog open={open} onOpenChange={onOpenChange} title={title ?? messages.dialogTitle} size={size}
       onKeyDown={onContentKeyDown} onClickCapture={onContentClickCapture} onFocusCapture={onContentFocusCapture}
-      classNames={{ ...dialogClassNames, body: cn("p-0", dialogClassNames.body) }}
+      classNames={{ ...dialogClassNames, body: cn("p-2", dialogClassNames.body) }}
       footer={<>
         {typeof footerExtra === "function" ? footerExtra({ selectedItem }) : footerExtra}
         <Button disabled={selectedItem === null} onClick={() => confirmId(selectedId)}>{messages.accept}</Button>
