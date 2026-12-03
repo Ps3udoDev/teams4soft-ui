@@ -160,7 +160,8 @@ jobs:
           TARBALL: ${{ steps.verify.outputs.tarball }}
           CHANNEL: ${{ steps.verify.outputs.channel }}
         run: |
-          npm publish "release-artifact/${TARBALL}" \
+          # "./" keeps npm from reading "release-artifact/<file>" as a GitHub owner/repo spec.
+          npm publish "./release-artifact/${TARBALL}" \
             --access public \
             --provenance \
             --tag "${CHANNEL}" \
