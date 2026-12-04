@@ -1,6 +1,6 @@
 {
   "name": "@teams4soft/teams4soft-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Librería de componentes UI de Teams4Soft: React + TypeScript, tematizable y accesible.",
   "license": "MIT",
   "repository": {

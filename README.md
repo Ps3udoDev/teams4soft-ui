@@ -14,12 +14,14 @@ Importa los estilos una vez en el punto de entrada de tu app:
 import "@teams4soft/teams4soft-ui/styles.css";
 ```
 
+Si tu app ya trae Tailwind v4 (`@import "tailwindcss"`) o el preflight de PrimeReact, importa en su lugar `@teams4soft/teams4soft-ui/styles-no-preflight.css`. Desde la 1.0.1 esa hoja entrega todas sus reglas en capas (`theme` y `components`; solo los tokens de `:root` quedan sin capa). Sus utilidades van en `@layer components`, por debajo de `@layer utilities`: las utilidades del host, incluidas sus variantes responsive y de estado (`hidden lg:flex`), ganan a las de la librería, se cargue la hoja antes o después. El CSS del host sin capa gana a toda la hoja.
+
 ### Recién publicada
 
 Durante las primeras 24 horas tras una publicación, `minimumReleaseAge` de pnpm 11 resuelve `latest` a la versión anterior y bloquea la instalación exacta si tu proyecto lo configura (`minimumReleaseAgeStrict` es `true` por defecto en ese caso). Añade `@teams4soft/teams4soft-ui` a `minimumReleaseAgeExclude` o espera 24 horas.
 
 ```bash
-pnpm add @teams4soft/teams4soft-ui@1.0.0
+pnpm add @teams4soft/teams4soft-ui@1.0.1
 ```
 
 Para migrar desde PrimeReact sigue la [guía de migración de `DataGrid`](docs/migration/data-grid.md): tabla de equivalencias, diferencias conocidas, `NumberField`, `EntityLookupField` y el tema Siniestros.
@@ -599,6 +601,7 @@ La **1.0.0** es la primera versión estable (`latest`) y sigue SemVer: los cambi
 
 | Versión | Fase | Contenido |
 | --- | --- | --- |
+| 1.0.1 | Corrección | `styles-no-preflight.css`: utilidades dentro de `@layer` (en `components`, por debajo de las utilidades del host). |
 | 1.0.0 | Fases 1–6 — Estable | Primera estable; incluye todo lo de las betas `0.5.0`. Auditoría OSV y publicación verificada con provenance (React 18 y 19, Node 22/24/26). Paginación remota y lookup paginado en `DataGrid`/`EntityLookupField`; las 27 familias para reemplazar PrimeReact (`FilePickerField`, `SectionPanel`, `PageShell`, `Tabs`, `ContextMenu`, `FeedbackDialog`, `InlineMessage`, `StatusTag`, entre otras). `styles-no-preflight.css` para convivir con PrimeReact. `DataGrid` con `columnDividers`. `FileGenerationIndicator` (hoja que rebota) y `LoadingDots` para mensajes de carga. La tabla del diálogo de los buscadores lleva padding. |
 | 0.5.0-beta.5 | G2 + G3 + EntityLookup — Validación final | Edición de `DataGrid` (celdas editables, validación, `getData()`, `onChange`, handle imperativo) y el nuevo `NumberField`. Opciones remotas (`loadOptions`) y consultas al servidor (`serverSide`). `EntityLookupField`, `EntityLookupGroup` y la celda `lookup`. Historia de tema Claims en Storybook. `@tanstack/react-table` pasa a dependencia fija (`9.3.1`). Requiere Node `^20.19.0 || >=22.12.0`. Guía de migración en `docs/migration/data-grid.md`. Las variables `--color-ui-*` ya no se emiten. |
 | 0.5.0-beta.4 (no se publicó) | G1 — Menú de filtros | Cada encabezado filtrable lleva un icono que abre un menú con condición y valor; reemplaza la fila de filtros. Nuevas `filterOperators`, `messages.filter*` y slots `filterButton` y `filterMenu`. Se eliminan los slots `filterRow` y `filterCell` y el token `--ui-grid-filter-height`. |

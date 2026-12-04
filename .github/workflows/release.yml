@@ -43,9 +43,11 @@ jobs:
       - name: Test
         run: pnpm test
       - name: Test security and release gate scripts
-        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs
+        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs scripts/verify-css-layers.test.mjs
       - name: Build
         run: pnpm build
+      - name: Verify CSS layers
+        run: node scripts/verify-css-layers.mjs
       - name: Audit lockfile (OSV)
         run: |
           mkdir -p release-artifact

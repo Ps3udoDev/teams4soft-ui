@@ -31,7 +31,7 @@ jobs:
       - name: Audit dependencies (npm)
         run: pnpm audit --audit-level high
       - name: Test security and release gate scripts
-        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs
+        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs scripts/verify-css-layers.test.mjs
       - name: Audit lockfile (OSV)
         run: node scripts/audit-lockfile.mjs --out "osv-audit-${GITHUB_SHA}.json"
       - name: Upload OSV audit report

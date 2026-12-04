@@ -1,5 +1,9 @@
-@import "tailwindcss/theme.css";
-@import "tailwindcss/utilities.css";
+/* Mismo orden de capas que tailwindcss/index.css. Sin capa, las utilidades ganarían a todo el host; en `utilities` se
+   mezclarían con las del host y, al cargarse después, `.hidden` seguiría ganando a `lg:flex`. En `components` quedan
+   siempre por debajo de las utilidades del host, cargue antes o después. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(components);
 @import "./tokens.css";
 
 @theme inline {
@@ -20,13 +24,16 @@
 
 @source inline("{bg,text,border}-ui-{background,foreground,primary,muted,border,danger}");
 
-:where(*, ::before, ::after) {
-  --radius-ui-sm: var(--ui-radius-sm);
-  --radius-ui-md: var(--ui-radius-md);
-}
+/* En capa para que el host pueda sobrescribirlas. */
+@layer components {
+  :where(*, ::before, ::after) {
+    --radius-ui-sm: var(--ui-radius-sm);
+    --radius-ui-md: var(--ui-radius-md);
+  }
 
-[data-slot="root"][data-column-dividers="true"] [data-slot="table"] > :is(thead, tbody) > tr > :is(th, td):not(:last-child) {
-  border-inline-end: 1px solid var(--ui-border);
+  [data-slot="root"][data-column-dividers="true"] [data-slot="table"] > :is(thead, tbody) > tr > :is(th, td):not(:last-child) {
+    border-inline-end: 1px solid var(--ui-border);
+  }
 }
 
 /* Rebote de FileGenerationIndicator (aplastar y estirar) con su sombra, y puntos de LoadingDots. */
