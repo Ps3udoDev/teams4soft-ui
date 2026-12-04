@@ -32,9 +32,11 @@ jobs:
       - name: Test
         run: pnpm test
       - name: Test security and release scripts
-        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs
+        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs scripts/verify-css-layers.test.mjs
       - name: Build
         run: pnpm build
+      - name: Verify CSS layers
+        run: node scripts/verify-css-layers.mjs
       - name: Build Storybook
         run: pnpm build-storybook
       - name: Verify package contents
@@ -66,7 +68,7 @@ jobs:
       - name: Test
         run: pnpm test
       - name: Test security and release scripts
-        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs
+        run: node --test scripts/audit-lockfile.test.mjs scripts/release-gate.test.mjs scripts/verify-css-layers.test.mjs
 
   node-floor:
     runs-on: ubuntu-latest
